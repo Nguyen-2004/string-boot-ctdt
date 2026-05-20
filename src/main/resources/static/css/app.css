@@ -1,0 +1,183 @@
+:root {
+    --sidebar-bg: #111827;
+    --sidebar-hover: #1f2937;
+    --brand-primary: #0f766e;
+    --brand-accent: #0ea5e9;
+    --surface-soft: #f4f7fb;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 28%, #f1f5f9 100%);
+}
+
+.main-sidebar {
+    background: linear-gradient(180deg, var(--sidebar-bg) 0%, #0b1220 100%) !important;
+}
+
+.nav-sidebar .nav-link.active {
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.18), rgba(15, 118, 110, 0.26));
+    color: #fff !important;
+    border-left: 3px solid var(--brand-accent);
+}
+
+.nav-sidebar .nav-link:hover {
+    background-color: var(--sidebar-hover);
+}
+
+.brand-link {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.content-wrapper {
+    background: transparent;
+}
+
+.content-header h1 {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.erp-card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+
+.erp-stat-card {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.erp-stat-card .icon {
+    font-size: 2rem;
+    opacity: 0.9;
+}
+
+.table thead th {
+    white-space: nowrap;
+    font-size: 0.875rem;
+}
+
+.clickable-row {
+    cursor: pointer;
+}
+
+.clickable-row:hover {
+    background-color: rgba(14, 165, 233, 0.06);
+}
+
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 1rem;
+    z-index: 10;
+}
+
+.loading-overlay.show {
+    display: flex;
+}
+
+.table-empty {
+    padding: 2rem;
+    text-align: center;
+    color: #64748b;
+}
+
+.toolbar-input {
+    min-width: 220px;
+}
+
+.badge-soft {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.btn-icon i {
+    margin-right: 0.35rem;
+}
+
+.modal .form-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.modal.erp-form-modal .modal-content {
+    max-height: calc(100vh - 3rem);
+    height: calc(100vh - 3rem);
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    border-radius: 1rem;
+}
+
+.modal.erp-form-modal form {
+    min-height: 0;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+}
+
+.modal.erp-form-modal .modal-header,
+.modal.erp-form-modal .modal-footer {
+    position: sticky;
+    background: #fff;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.modal.erp-form-modal .modal-header {
+    top: 0;
+}
+
+.modal.erp-form-modal .modal-footer {
+    bottom: 0;
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.modal.erp-form-modal .modal-body {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+}
+
+.detail-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.detail-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.85rem;
+    padding: 1rem;
+    background: #f8fafc;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.35rem;
+}
+
+.detail-value {
+    color: #1e293b;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.detail-note {
+    margin-top: 0.5rem;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.toast-container {
+    z-index: 1080;
+}

@@ -1,0 +1,48 @@
+<aside class="main-sidebar sidebar-dark-primary elevation-4" th:fragment="sidebar">
+    <a th:href="@{/dashboard}" class="brand-link text-center">
+        <span class="brand-text font-weight-light fw-semibold">Nhom4 ERP</span>
+    </a>
+
+    <div class="sidebar">
+        <nav class="mt-3">
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+                <li class="nav-item">
+                    <a th:href="@{/dashboard}" class="nav-link" data-nav-path="/dashboard">
+                        <i class="nav-icon fas fa-chart-line"></i>
+                        <p>Dashboard</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/departments}" class="nav-link" data-nav-path="/departments">
+                        <i class="nav-icon fas fa-building"></i>
+                        <p>Departments</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/majors}" class="nav-link" data-nav-path="/majors">
+                        <i class="nav-icon fas fa-graduation-cap"></i>
+                        <p>Majors</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/courses}" class="nav-link" data-nav-path="/courses">
+                        <i class="nav-icon fas fa-book"></i>
+                        <p>Courses</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/training-programs}" class="nav-link" data-nav-path="/training-programs">
+                        <i class="nav-icon fas fa-sitemap"></i>
+                        <p>Training Programs</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:href="@{/training-program-courses}" class="nav-link" data-nav-path="/training-program-courses">
+                        <i class="nav-icon fas fa-diagram-project"></i>
+                        <p>Training Program Courses</p>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</aside>

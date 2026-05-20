@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Training Program Courses</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+    <div class="content-wrapper">
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h1>Training Program Courses</h1>
+                    <button id="openTrainingProgramCourseModalBtn" class="btn btn-dark btn-icon"><i class="fas fa-plus"></i>Add Mapping</button>
+                </div>
+            </div>
+        </section>
+        <section class="content">
+            <div class="container-fluid">
+                <div class="card erp-card position-relative">
+                    <div id="trainingProgramCoursesLoading" class="loading-overlay"><div class="spinner-border text-dark"></div></div>
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap gap-3 justify-content-between mb-3">
+                            <input id="trainingProgramCoursesSearch" class="form-control toolbar-input" placeholder="Search by program, course, academic year, group">
+                            <select id="trainingProgramCoursesFilter" class="form-select toolbar-input">
+                                <option value="">All status</option>
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover align-middle">
+                                <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Training Program</th>
+                                    <th>Course</th>
+                                    <th>Academic Year</th>
+                                    <th>Semester</th>
+                                    <th>Credits</th>
+                                    <th>Required</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody id="trainingProgramCoursesTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div id="trainingProgramCoursesPageInfo" class="text-muted small"></div>
+                            <div class="btn-group">
+                                <button id="trainingProgramCoursesPrevPage" class="btn btn-outline-secondary">Previous</button>
+                                <button id="trainingProgramCoursesNextPage" class="btn btn-outline-secondary">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="modal fade erp-form-modal" id="trainingProgramCourseModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <form id="trainingProgramCourseForm">
+                <div class="modal-header">
+                    <h5 id="trainingProgramCourseModalTitle" class="modal-title">Add Training Program Course</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Training Program</label><select id="tpcTrainingProgramId" class="form-select" required></select></div>
+                        <div class="col-md-6"><label class="form-label">Course</label><select id="tpcCourseId" class="form-select" required></select></div>
+                        <div class="col-md-4"><label class="form-label">Course Code</label><input id="tpcCourseCode" class="form-control" readonly></div>
+                        <div class="col-md-8"><label class="form-label">Course Name</label><input id="tpcCourseName" class="form-control" readonly></div>
+                        <div class="col-md-6"><label class="form-label">Semester</label><select id="tpcSemesterId" class="form-select"></select></div>
+                        <div class="col-md-3"><label class="form-label">Academic Year</label><input id="tpcAcademicYear" class="form-control" placeholder="2026-2027"></div>
+                        <div class="col-md-3"><label class="form-label">Group Code</label><input id="tpcGroupCode" class="form-control"></div>
+                        <div class="col-md-3"><label class="form-label">Credits</label><input id="tpcCredits" type="number" step="0.1" class="form-control"></div>
+                        <div class="col-md-3"><label class="form-label">Sort Order</label><input id="tpcSortOrder" type="number" class="form-control"></div>
+                        <div class="col-md-3"><label class="form-label">Required</label><select id="tpcIsRequired" class="form-select"><option value="true">Required</option><option value="false">Optional</option></select></div>
+                        <div class="col-md-3"><label class="form-label">Active</label><select id="tpcIsActive" class="form-select"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+                        <div class="col-md-6"><label class="form-label">Prerequisite Course</label><select id="tpcPrerequisiteCourseId" class="form-select"></select></div>
+                        <div class="col-md-3"><label class="form-label">Prerequisite Required</label><select id="tpcIsPrerequisiteRequired" class="form-select"><option value="">N/A</option><option value="true">Yes</option><option value="false">No</option></select></div>
+                        <div class="col-md-3">
+                            <label class="form-label">Status</label>
+                            <select id="tpcStatus" class="form-select">
+                                <option value="">Select status</option>
+                                <option value="DRAFT">Draft</option>
+                                <option value="ACTIVE">Active</option>
+                                <option value="ARCHIVED">Archived</option>
+                            </select>
+                        </div>
+                        <div class="col-12"><label class="form-label">Note</label><textarea id="tpcNote" class="form-control" rows="3"></textarea></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-dark btn-icon"><i class="fas fa-save"></i>Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Confirm Delete</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">Delete <strong id="deleteTargetName"></strong>?</div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button id="confirmDeleteBtn" type="button" class="btn btn-danger">Delete</button></div></div></div>
+</div>
+<div class="modal fade erp-form-modal" id="trainingProgramCourseDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="trainingProgramCourseDetailTitle" class="modal-title">Training Program Course Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div id="trainingProgramCourseDetailBody" class="modal-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+<script th:src="@{/js/app.js}"></script>
+<script th:src="@{/js/training_program_courses.js}"></script>
+</body>
+</html>
